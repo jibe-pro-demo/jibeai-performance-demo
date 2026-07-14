@@ -7,6 +7,8 @@ const TranscriptsView = React.lazy(() =>
   import('./components/TranscriptsView').then(module => ({ default: module.TranscriptsView }))
 );
 
+const publicAsset = (fileName: string) => `${import.meta.env.BASE_URL}${fileName}`;
+
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'transcripts'>('dashboard');
   const [transcriptFilters, setTranscriptFilters] = useState<{ topic?: string; driver?: string }>({});
@@ -95,7 +97,7 @@ const App: React.FC = () => {
                 className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0076CE] focus-visible:ring-offset-2"
                 aria-label="Return to the JibeAI dashboard"
               >
-                <img src="/jibeai-logo.png" alt="JibeAI" className="h-9 w-auto" />
+                <img src={publicAsset('jibeai-logo.png')} alt="JibeAI" className="h-9 w-auto" />
               </button>
             </div>
 
